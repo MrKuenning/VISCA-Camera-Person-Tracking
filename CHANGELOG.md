@@ -1,67 +1,53 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+## [2.2.0] - 2026-12-15
 
----
-
-## [2026-01-11]
+Multi-face selection, smoother hybrid tracking, Stream Deck global hotkeys, session persistence, and cross-platform scripts.
 
 ### Added
-
-**Asynchronous Camera Control**
-Implemented a background thread handler (`AsyncCamera`) for all VISCA commands. This decouples camera movement from the main UI thread, completely eliminating the "app not responding" freezes and video stuttering caused by network latency or camera response times.
-
-**Robust Exception Handling & Crash Protection**
-Wrapped all camera communication (Pan/Tilt/Zoom) in try-except blocks. Network timeouts, socket errors, or hardware hiccups no longer cause the Python script to crash; instead, the app now gracefully logs the error and continues operating.
-
-### Changed
-
-**Refined Hysteresis Centering Logic**
-Updated the tracking algorithm to ensure the camera centers the face precisely on the target crosshair. The "Dead Zone" now acts strictly as a trigger to start movement, while the centering logic continues until the target is perfectly aligned, preventing the camera from stopping at the edge of the zone.
-
-**Persistent Tracking Settings**
-The Advanced Tracking parameters (Target X/Y, Dead Zone W/H) are now part of the global configuration. Added buttons to Save and Reset these settings, which are automatically reloaded every time the app starts.
+* **Multi-Face Selection & Hybrid Pose+Face Tracking (`src/vision_tracker.py`, `src/app.py`):**
+  * **MediaPipe Face+Pose** (`hybrid`, new default): detects all faces on stage (subtle grey boxes), supports **Click-to-Select** on the video feed and **Next Face (`N`)** cycling left-to-right, and runs temporally smoothed **MediaPipe Pose** inside a crop around the selected speaker.
+  * Sticky target matching keeps tracking locked onto the chosen speaker through brief flickers and passersby.
+* **System-Wide Global Hotkeys (`src/global_hotkeys.py`, `HOTKEYS.txt`):**
+  * Windows `RegisterHotKey` support (works even when unfocused for Stream Deck / macro pads):
+    * `Ctrl+Alt+P/T/C/S/M/N` (Preview, Control, Center, Stop, Compact, Next Face)
+    * `Ctrl+Alt+1..6` (Recall Presets #1–#6)
+    * `Ctrl+Alt+Shift+1..3` (Switch to & Connect Camera 1–3) and `Ctrl+Alt+D` (Disconnect)
+* **Session Settings Persistence (`src/app.py`):**
+  * Saves and restores `settings.json` (selected camera, Always on Top, Compact Mode, Preview Tracking state, window geometry, Tracking Settings, and Advanced Settings).
+* **Overlay Connect Button & Polished Compact Mode (`src/app.py`):**
+  * Centered **`Connect (<Camera>)`** button inside the empty video panel for one-click connecting in Compact Mode.
+  * Compact Mode sized to `540×380` (shrinkable to `260×150`) with shortcut labels (`Preview (P)`, `Control (T)`, `Center (C)`, `Stop (Space)`), `SmoothTransformation` scaling, and display-scaled HUD line thickness.
+  * Added **Tracking Settings** visibility toggles for **Deadzone**, **Settle Zone**, **Face/Body Boxes**, and **Target Arrow** with subtle grey zone colors.
+* **App Icon, Build Script & Shell Scripts:**
+  * Added `assets/app_icon.ico` / `app_icon.png`, `Releases/build_exe.bat`, `install.sh`, and `run.sh`.
 
 ### Fixed
-
-**Ghost Tracking Overlay**
-Fixed an issue where tracking boxes and status text would freeze on screen when tracking was disabled but "Show Center Target" was enabled. Now, dynamic tracking info is only drawn when tracking is active.
+* **One-Shot Center (`C`) When Disarmed (`src/ptz_controller.py`):** Centering now moves the camera and sends `pantilt(0, 0)` on arrival even when continuous **Enable Camera Control (`T`)** is off.
+* **PyInstaller Spec Path (`Releases/build_exe.bat`):** Uses `%CD%\...` paths so `--specpath Releases` resolves `assets\` and `src\` cleanly.
 
 ---
 
-## [2026-01-11]
+## [2.1.0] - 2026-11-15
 
-### Fixed
-
-**Centering Behavior**
-Fixed `_centering_step` to respect user-defined Target X/Y ratios instead of using hardcoded center values.
-
----
-
-## [2026-01-04]
+UI refinements, Coast & Search tracking, Compact Mode, and self-contained Windows setup.
 
 ### Added
-
-**Camera Position Presets Grid**
-Added a 3x3 grid of numbered buttons (1-9) to quickly recall the camera's built-in position presets.
-
-**Store/Recall Presets 14-16**
-Added store and recall buttons for camera preset slots 14, 15, and 16, allowing users to save and restore additional camera positions.
-
-**Visual Preset Status Indicators**
-Recall buttons for presets 14-16 show visual feedback - grey when empty, green when a position is stored.
-
-### Changed
-
-**Position Presets Panel Reorganization**
-Split the presets panel into two sections: "Camera Presets" for hardware presets and "App Presets (Temporary)" for app-stored positions.
-
-### Fixed
-
-**Camera Presets Off-By-One Error**
-Fixed preset numbering so button 1 calls camera preset 0, button 2 calls preset 1, etc. (camera uses 0-indexed presets).
-
-**App Preset Storage Using Camera Slots**
-Changed app presets (A, B, C) to use camera's built-in preset slots 14, 15, 16 instead of position queries, fixing compatibility with cameras that don't support position inquiry commands.
+* **Compact Mode & Always on Top (`src/app.py`)**
+* **Coast & Search (`Search Briefly When Lost` in `src/ptz_controller.py`, `src/app.py`)**
+* **Presets #1–#6 (`src/app.py`):** 0-indexed VISCA preset recall (`num - 1`).
+* **Windows Setup & Launch Scripts:** `install.bat`, `launch.bat`, `launch_silent.bat`.
 
 ---
+
+## [2.0.0] - 2026-11-14
+
+Complete from-scratch rewrite replacing the legacy Tkinter/PyQt6 implementation (archived in `Old App/`).
+
+### Added
+* Multithreaded RTSP ingest (`src/video_ingest.py`), MediaPipe + Kalman smoothing (`src/vision_tracker.py`), dual-zone hysteresis + PD/slew-rate/zoom-aware VISCA control (`src/ptz_controller.py`), and PyQt6 `CameraManagerDialog` (`src/camera_manager.py`).
+
+---
+
+## [1.0.0] - Legacy (`Old App/`)
+* Initial Tkinter (`Video_Tracking_App.py`) and PyQt6 (`Video_Tracking_App_PyQt6.py`) applications using OpenCV Haar cascades and DLib HOG.

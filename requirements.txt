@@ -1,9 +1,8 @@
-# Requirements for VISCA Camera Video Tracking Application
-opencv-python>=4.5.0
-numpy>=1.19.0
 PyQt6>=6.6.0
-visca-over-ip>=0.1.0
-
-# Tracking dependencies (MediaPipe + PID controller)
-mediapipe>=0.10.0
-simple-pid>=2.0.0
+opencv-python>=4.5.0,<4.12; python_version < "3.13"
+opencv-python>=4.11.0; python_version >= "3.13"
+numpy>=1.26.0,<2.0; python_version < "3.13"
+numpy>=2.0.0; python_version >= "3.13"
+mediapipe==0.10.21; python_version < "3.13"
+mediapipe>=0.10.30; python_version >= "3.13"
+visca-over-ip>=0.5.0

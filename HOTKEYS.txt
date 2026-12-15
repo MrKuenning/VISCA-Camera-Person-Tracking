@@ -1,0 +1,32 @@
+VISCA Speaker Tracking - Hotkeys & Shortcuts
+============================================
+
+GLOBAL HOTKEYS (Work system-wide, even when unfocused - Stream Deck ready)
+--------------------------------------------------------------------------
+Ctrl + Alt + P           Toggle Preview Tracking
+Ctrl + Alt + T           Toggle Enable Camera Control
+Ctrl + Alt + C           Center Speaker (one-shot recenter)
+Ctrl + Alt + S           Emergency Stop (disarms tracking & halts camera)
+Ctrl + Alt + M           Toggle Compact Mode
+Ctrl + Alt + N           Next Face (cycle detected faces left-to-right)
+
+Ctrl + Alt + Shift + 1   Switch to & Connect Camera 1
+Ctrl + Alt + Shift + 2   Switch to & Connect Camera 2
+Ctrl + Alt + Shift + 3   Switch to & Connect Camera 3
+Ctrl + Alt + D           Disconnect Camera & Stream
+
+Ctrl + Alt + 1           Recall Camera Preset #1
+Ctrl + Alt + 2           Recall Camera Preset #2
+Ctrl + Alt + 3           Recall Camera Preset #3
+Ctrl + Alt + 4           Recall Camera Preset #4
+Ctrl + Alt + 5           Recall Camera Preset #5
+Ctrl + Alt + 6           Recall Camera Preset #6
+
+
+IN-APP SHORTCUTS (When the app window is focused)
+-------------------------------------------------
+P                        Toggle Preview Tracking
+T                        Toggle Enable Camera Control
+C                        Center Speaker
+Space                    Emergency Stop
+N                        Next Face

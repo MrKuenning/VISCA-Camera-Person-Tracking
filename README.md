@@ -1,194 +1,61 @@
-# VISCA Camera Video Tracking Application
+# VISCA PTZ Speaker Tracking App (v2.2.0)
 
-A professional PyQt6 application for controlling VISCA-compatible PTZ cameras with intelligent face tracking.
+A PyQt6 desktop application for smooth, automated speaker framing on VISCA-over-IP PTZ cameras (such as Sony SRG-300SE) over RTSP video streams.
 
-![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
-![PyQt6](https://img.shields.io/badge/PyQt6-6.6+-green.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
+## Key Features
 
-## Features
+* **One-Click Connect:** Select a saved camera from the dropdown and click **Connect** (or use the centered **`Connect (<Camera>)`** button on the empty video panel in Compact Mode) to open both the VISCA control connection and RTSP stream.
+* **Preview Before Control:** Toggle **Preview Tracking** (`P`) to see the target lock, subtle grey **Deadzone** / **Settle Zone** boxes, and planned camera movement before arming **Enable Camera Control** (`T`).
+* **Multi-Face Selection & Smooth Hybrid Tracking:**
+  * **MediaPipe Face+Pose** (default): spots all faces on stage (subtle grey boxes), lets you **click any face** or press **Next Face (`N`)** to switch speakers, and runs temporally smoothed **MediaPipe Pose** inside a crop around the selected speaker.
+  * **Sticky Target:** Stays locked onto your chosen speaker through head turns, blinks, and passersby.
+* **Natural Speaker Framing & Smooth Motion:**
+  * Targets horizontal center and upper-third vertical framing (2/3 up) with **Framing** presets (*Natural 2/3 (Speaker)*, *Head & Shoulders*, *Wide Stage*).
+  * **2D Kalman Filter**, **Dual-Zone Hysteresis**, **PD Damping**, **Slew-Rate Limiting**, **Zoom-Aware Speed Scaling**, and **Search Briefly When Lost** (~1.8s gentle coast if a speaker walks off-screen).
+* **Compact Mode & Always on Top:** Switch to **Compact Mode** for a `540×380` (shrinkable) corner window with smooth video preview and quick buttons (**Preview (P)**, **Control (T)**, **Center (C)**, **Stop (Space)**, **#1**, **Full**), and pin it with **Always on Top**.
+* **Remembers Settings:** Automatically saves and restores camera selection, window layout, Compact Mode, Preview state, and all tracking/display settings in `settings.json`.
+* **Stream Deck / Global Hotkeys (Windows):** System-wide `Ctrl+Alt+...` hotkeys work even when unfocused (see [HOTKEYS.txt](HOTKEYS.txt)).
+* **Manual PTZ & Presets #1–#6:** 3×3 directional pad, Zoom In/Out, Home, and 0-indexed VISCA preset recall buttons `#1`–`#6`.
 
-- **Professional UI** - Modern PyQt6 interface with responsive controls
-- **VISCA Camera Control** - Full pan/tilt/zoom control via VISCA over IP
-- **RTSP Video Streaming** - Live video feed from your PTZ camera
-- **Intelligent Face Tracking** - Automatic face detection and smooth camera tracking
-- **Multiple Detection Modes** - OpenCV Haar Cascade and DLib HOG+SVM detectors
-- **Body Detection Fallback** - Track speakers even when face isn't visible
-- **Tracking Persistence** - Maintains tracking when face is temporarily obscured
-- **Manual Controls** - Full manual camera control with directional buttons
+## Project Structure
 
-## Quick Start
-
-### Requirements
-
-- Python 3.8 or higher
-- Windows, macOS, or Linux
-- VISCA-compatible PTZ camera (e.g., Sony SRG-300SE)
-- Network connection to camera
-
-### Installation
-
-1. **Install Python dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. **Configure your camera:**
-   - Edit `config/cameras.json` with your camera details
-   - Or use the "Manage" button in the app to add cameras
-
-### Launching the Application
-
-**Option 1: Double-Click (Windows)**
-```
-Double-click: launch_app.bat
+```text
+├── src/
+│   ├── app.py               # Main PyQt6 application, Compact Mode, HUD & settings
+│   ├── video_ingest.py      # Low-latency RTSP capture thread
+│   ├── vision_tracker.py    # MediaPipe Face+Pose + Kalman2DFilter worker
+│   ├── ptz_controller.py    # Dual-zone hysteresis, PD control, & AsyncViscaCamera
+│   ├── camera_manager.py    # CameraManager & PyQt6 CameraManagerDialog
+│   └── global_hotkeys.py    # Windows system-wide hotkeys (Stream Deck ready)
+├── assets/                  # App icon (.ico / .png)
+├── Releases/                # build_exe.bat & compiled Windows release output
+├── install.bat / install.sh # Creates venv and installs pinned dependencies
+├── launch.bat / run.sh      # Launches the app (plus launch_silent.bat on Windows)
+├── HOTKEYS.txt              # Full list of global & in-app shortcuts
+├── cameras.json             # Saved camera configurations
+├── requirements.txt         # Pinned Python dependencies
+├── Old App/                 # Previous Tkinter / PyQt6 implementation
+└── docs/                    # Design goals and legacy documentation
 ```
 
-**Option 2: Python Command**
+## Installation
+
+### Windows
+Double-click **`install.bat`** (creates a local `venv` folder and installs all packages from `requirements.txt`).
+
+### Linux / macOS
 ```bash
-python app.py
+chmod +x install.sh run.sh
+./install.sh
 ```
 
 ## Usage
 
-1. **Connect Camera:**
-   - Select your camera from the dropdown
-   - Click "Connect Camera"
-   - Wait for green status indicator
+* **Windows (silent / no console):** Double-click **`launch_silent.bat`** (or **`launch.bat`** for console logs)
+* **Windows (compiled `.exe`):** Run `Releases\build_exe.bat` to build `Releases\VISCA Speaker Tracking\VISCA Speaker Tracking.exe`
+* **Linux / macOS:** Run `./run.sh`
 
-2. **Start Video Stream:**
-   - Verify RTSP URL is correct
-   - Click "Connect Stream"
-   - Video should appear in the main window
-
-3. **Enable Tracking:**
-   - Check "Preview Tracking" to see detection boxes
-   - Check "Start Tracking Camera Control" to enable automatic camera movement
-   - Adjust tracking options as needed
-
-## Configuration
-
-Camera settings are stored in `config/cameras.json`:
-
-```json
-{
-  "cameras": [
-    {
-      "name": "Main Camera",
-      "ip": "10.1.2.8",
-      "control_port": 52381,
-      "stream_url": "rtsp://10.1.2.8/video2",
-      "inverted": false
-    }
-  ]
-}
-```
-
-## Project Structure
-
-```
-App1/
-├── launch_app.py          # Main launcher script
-├── launch_app.bat         # Windows batch launcher
-├── README.md              # This file
-├── requirements.txt       # Python dependencies
-├── src/                   # Source code
-│   ├── main_app.py        # Main application (PyQt6)
-│   ├── face_tracker.py    # Face/body detection and tracking logic
-│   └── camera_manager.py  # Camera configuration management
-├── config/                # Configuration files
-│   └── cameras.json       # Camera settings
-├── docs/                  # Documentation
-│   ├── Design Goals.txt   # Original design specifications
-│   └── TRACKING_FEATURES.md
-└── legacy/                # Old Tkinter version (deprecated)
-    └── Video_Tracking_App.py
-```
-
-## Technical Architecture
-
-### Libraries & Dependencies
-The application relies on several robust libraries to deliver professional performance:
-
-- **[PyQt6](https://pypi.org/project/PyQt6/)**: Core GUI framework for the modern application window and controls.
-- **[OpenCV (opencv-python)](https://pypi.org/project/opencv-python/)**: Handles RTSP video stream decoding and image manipulation.
-- **[MediaPipe](https://pypi.org/project/mediapipe/)**: Provides high-performance, real-time face and pose detection for the "Smooth Tracker".
-- **[VISCA-over-IP](https://pypi.org/project/visca-over-ip/)**: Manages network communication with PTZ cameras using the standard VISCA protocol.
-- **[Simple-PID](https://pypi.org/project/simple-pid/)**: Implements PID (Proportional-Integral-Derivative) controllers for smooth, natural camera movements.
-- **[NumPy](https://pypi.org/project/numpy/)**: Used for efficient array operations and coordinate calculations.
-
-### Key Modules & Functions
-
-#### `src/main_app.py`
-The entry point and main GUI controller.
-- **`VideoTrackingApp`**: The main widget class inheriting from `QMainWindow`. It manages the 3-column UI layout, event handling, and coordination between the camera manager, video stream, and tracker.
-- **`VideoThread`**: A `QThread` subclass that handles RTSP video capture in a background thread to ensure the UI remains responsive.
-- **`process_frame(frame)`**: The central processing loop called for every new video frame. It triggers detection, updates the tracker control loop, and draws visualization overlays.
-
-#### `src/smooth_tracker.py`
-The modern tracking engine using detection smoothing and PID control.
-- **`SmoothTracker`**: The primary tracking class. It encapsulates the detection logic and the movement control loop.
-- **`PositionSmoother`**: Implements an Exponential Moving Average (EMA) filter to significantly reduce jitter in detection coordinates.
-- **`SimplePIDController`**: Calculates the precise camera speed needed to center the subject based on the current error (distance from center), utilizing P, I, and D terms for smooth acceleration and deceleration.
-- **`detect_faces(frame)`**: Wrapper around MediaPipe's Face Detection to reliably find subjects in the video frame.
-
-#### `src/camera_manager.py`
-Handles persistence and management of camera settings.
-- **`CameraManager`**: Loads and saves camera connection details (IP, Port, URL) to `config/cameras.json`.
-- **`CameraEditorDialog`**: A custom dialog UI for adding, editing, and removing camera configurations.
-
-#### `src/face_tracker.py` (Legacy)
-Contains older detection algorithms, primarily preserved for fallback or specific use cases.
-- **`FaceTracker`**: Original tracking implementation using OpenCV Haar Cascades and threshold-based movement logic.
-
-
-## Tracking Features
-
-### Detection Modes
-- **OpenCV Face Tracking** - Fast, reliable Haar Cascade detector
-- **DLib Face Tracking** - More accurate HOG+SVM detector (slower)
-
-### Advanced Options
-- **Use Body Tracking** - Fallback to body detection when face not visible
-- **Require Face & Body** - Only move camera when both are detected
-- **Tracking Persistence** - Continue tracking briefly when target is lost
-
-### Performance Tuning
-- **Detection Interval** - How often to run face detection (0.1-1.0s)
-- **Detection Resolution** - Scale factor for detection (0.2-1.0)
-- **Camera Speed** - Movement speed for tracking (0.1-10.0)
-
-## Troubleshooting
-
-**Camera won't connect:**
-- Verify camera IP address and port
-- Check network connectivity
-- Ensure camera is powered on
-- Try pinging the camera IP
-
-**Video stream not working:**
-- Verify RTSP URL is correct
-- Check camera stream settings
-- Ensure firewall isn't blocking RTSP (port 554)
-
-**Tracking too jerky:**
-- Increase detection interval
-- Lower detection resolution
-- Adjust camera speed
-
-**Missing dependencies:**
-```bash
-pip install --upgrade -r requirements.txt
-```
-
-## Legacy Version
-
-The original Tkinter version is preserved in `legacy/Video_Tracking_App.py` but is **deprecated**. Use the PyQt6 version for better performance and UI.
-
-## Support
-
-For issues or questions, refer to the documentation in the `docs/` folder.
-
-## License
-
-MIT License - See LICENSE file for details
+### Shortcuts & Stream Deck
+See [HOTKEYS.txt](HOTKEYS.txt) for the full reference:
+* **In-App:** `P` (Preview), `T` (Control), `C` (Center), `Space` (Stop), `N` (Next Face)
+* **Global (Windows, works unfocused):** `Ctrl+Alt` + `P`/`T`/`C`/`S` (Stop)/`M` (Compact)/`N` (Next Face)/`D` (Disconnect)/`1`–`6` (Presets), and `Ctrl+Alt+Shift` + `1`–`3` (Connect Camera 1–3).
