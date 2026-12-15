@@ -2,6 +2,12 @@
 
 A PyQt6 desktop application for smooth, automated speaker framing on VISCA-over-IP PTZ cameras (such as Sony SRG-300SE) over RTSP video streams.
 
+<p align="center">
+  <img width="850" alt="VISCA Speaker Tracking v2.2.0 main window" src="https://github.com/user-attachments/assets/2983b2e5-8b4c-4a66-87da-92c774f52141" />
+  <br />
+  <em>Main interface with live RTSP preview, tracking overlays, and PTZ controls</em>
+</p>
+
 ## Key Features
 
 * **One-Click Connect:** Select a saved camera from the dropdown and click **Connect** (or use the centered **`Connect (<Camera>)`** button on the empty video panel in Compact Mode) to open both the VISCA control connection and RTSP stream.
@@ -16,6 +22,13 @@ A PyQt6 desktop application for smooth, automated speaker framing on VISCA-over-
 * **Remembers Settings:** Automatically saves and restores camera selection, window layout, Compact Mode, Preview state, and all tracking/display settings in `settings.json`.
 * **Stream Deck / Global Hotkeys (Windows):** System-wide `Ctrl+Alt+...` hotkeys work even when unfocused (see [HOTKEYS.txt](HOTKEYS.txt)).
 * **Manual PTZ & Presets #1–#6:** 3×3 directional pad, Zoom In/Out, Home, and 0-indexed VISCA preset recall buttons `#1`–`#6`.
+
+## Screenshots
+
+| Compact Mode | Camera Manager |
+| :---: | :---: |
+| <img width="420" alt="VISCA Speaker Tracking v2.2.0 in Compact Mode" src="https://github.com/user-attachments/assets/90da8799-14d3-4810-b5c6-e51e5a874839" /> | <img width="340" alt="Camera Manager dialog" src="https://github.com/user-attachments/assets/6331f644-d72a-4adb-956a-a6b190e77ef1" /> |
+| *Compact Mode (`540×380` corner window)* | *Camera Manager for saved VISCA/RTSP cameras* |
 
 ## Project Structure
 
