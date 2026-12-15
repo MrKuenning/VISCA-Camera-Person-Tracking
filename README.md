@@ -23,12 +23,25 @@ A PyQt6 desktop application for smooth, automated speaker framing on VISCA-over-
 * **Stream Deck / Global Hotkeys (Windows):** System-wide `Ctrl+Alt+...` hotkeys work even when unfocused (see [HOTKEYS.txt](HOTKEYS.txt)).
 * **Manual PTZ & Presets #1–#6:** 3×3 directional pad, Zoom In/Out, Home, and 0-indexed VISCA preset recall buttons `#1`–`#6`.
 
+<<<<<<< HEAD
 ## Screenshots
 
 | Compact Mode | Camera Manager |
 | :---: | :---: |
 | <img width="420" alt="VISCA Speaker Tracking v2.2.0 in Compact Mode" src="https://github.com/user-attachments/assets/90da8799-14d3-4810-b5c6-e51e5a874839" /> | <img width="340" alt="Camera Manager dialog" src="https://github.com/user-attachments/assets/6331f644-d72a-4adb-956a-a6b190e77ef1" /> |
 | *Compact Mode (`540×380` corner window)* | *Camera Manager for saved VISCA/RTSP cameras* |
+=======
+<img width="1264" height="874" alt="2026-12-15 14_54_08-VISCA Speaker Tracking v2 2 0" src="https://github.com/user-attachments/assets/2983b2e5-8b4c-4a66-87da-92c774f52141" />
+Screenshot of the app
+
+
+<img width="443" height="492" alt="2026-12-15 14_53_45-Camera Manager" src="https://github.com/user-attachments/assets/6331f644-d72a-4adb-956a-a6b190e77ef1" />
+Screenshot of the camera manager
+
+
+<img width="544" height="414" alt="2026-12-15 14_54_29-VISCA Speaker Tracking v2 2 0" src="https://github.com/user-attachments/assets/90da8799-14d3-4810-b5c6-e51e5a874839" />
+Screenshot of the app in compact mode
+>>>>>>> f637dbb90c1f7e48ff161495c39287a1c73e6625
 
 ## Project Structure
 
