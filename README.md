@@ -52,7 +52,10 @@ A PyQt6 desktop application for smooth, automated speaker framing on VISCA-over-
 
 ## Installation
 
-### Windows
+### Quick Start (Windows `.exe`)
+Download the latest pre-compiled release from the [GitHub Releases page](https://github.com/MrKuenning/VISCA-Camera-Person-Tracking/releases) — no Python setup required.
+
+### From Source (Windows)
 Double-click **`install.bat`** (creates a local `venv` folder and installs all packages from `requirements.txt`).
 
 ### Linux / macOS
