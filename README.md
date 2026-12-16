@@ -11,6 +11,8 @@ A PyQt6 desktop application for smooth, automated speaker framing on VISCA-over-
 ## Key Features
 
 * **One-Click Connect:** Select a saved camera from the dropdown and click **Connect** (or use the centered **`Connect (<Camera>)`** button on the empty video panel in Compact Mode) to open both the VISCA control connection and RTSP stream.
+
+  <img width="340" alt="Camera Manager dialog" src="https://github.com/user-attachments/assets/6331f644-d72a-4adb-956a-a6b190e77ef1" />
 * **Preview Before Control:** Toggle **Preview Tracking** (`P`) to see the target lock, subtle grey **Deadzone** / **Settle Zone** boxes, and planned camera movement before arming **Enable Camera Control** (`T`).
 * **Multi-Face Selection & Smooth Hybrid Tracking:**
   * **MediaPipe Face+Pose** (default): spots all faces on stage (subtle grey boxes), lets you **click any face** or press **Next Face (`N`)** to switch speakers, and runs temporally smoothed **MediaPipe Pose** inside a crop around the selected speaker.
@@ -19,29 +21,13 @@ A PyQt6 desktop application for smooth, automated speaker framing on VISCA-over-
   * Targets horizontal center and upper-third vertical framing (2/3 up) with **Framing** presets (*Natural 2/3 (Speaker)*, *Head & Shoulders*, *Wide Stage*).
   * **2D Kalman Filter**, **Dual-Zone Hysteresis**, **PD Damping**, **Slew-Rate Limiting**, **Zoom-Aware Speed Scaling**, and **Search Briefly When Lost** (~1.8s gentle coast if a speaker walks off-screen).
 * **Compact Mode & Always on Top:** Switch to **Compact Mode** for a `540×380` (shrinkable) corner window with smooth video preview and quick buttons (**Preview (P)**, **Control (T)**, **Center (C)**, **Stop (Space)**, **#1**, **Full**), and pin it with **Always on Top**.
+
+  <img width="420" alt="VISCA Speaker Tracking v2.2.0 in Compact Mode" src="https://github.com/user-attachments/assets/90da8799-14d3-4810-b5c6-e51e5a874839" />
 * **Remembers Settings:** Automatically saves and restores camera selection, window layout, Compact Mode, Preview state, and all tracking/display settings in `settings.json`.
 * **Stream Deck / Global Hotkeys (Windows):** System-wide `Ctrl+Alt+...` hotkeys work even when unfocused (see [HOTKEYS.txt](HOTKEYS.txt)).
 * **Manual PTZ & Presets #1–#6:** 3×3 directional pad, Zoom In/Out, Home, and 0-indexed VISCA preset recall buttons `#1`–`#6`.
 
-<<<<<<< HEAD
-## Screenshots
 
-| Compact Mode | Camera Manager |
-| :---: | :---: |
-| <img width="420" alt="VISCA Speaker Tracking v2.2.0 in Compact Mode" src="https://github.com/user-attachments/assets/90da8799-14d3-4810-b5c6-e51e5a874839" /> | <img width="340" alt="Camera Manager dialog" src="https://github.com/user-attachments/assets/6331f644-d72a-4adb-956a-a6b190e77ef1" /> |
-| *Compact Mode (`540×380` corner window)* | *Camera Manager for saved VISCA/RTSP cameras* |
-=======
-<img width="1264" height="874" alt="2026-12-15 14_54_08-VISCA Speaker Tracking v2 2 0" src="https://github.com/user-attachments/assets/2983b2e5-8b4c-4a66-87da-92c774f52141" />
-Screenshot of the app
-
-
-<img width="443" height="492" alt="2026-12-15 14_53_45-Camera Manager" src="https://github.com/user-attachments/assets/6331f644-d72a-4adb-956a-a6b190e77ef1" />
-Screenshot of the camera manager
-
-
-<img width="544" height="414" alt="2026-12-15 14_54_29-VISCA Speaker Tracking v2 2 0" src="https://github.com/user-attachments/assets/90da8799-14d3-4810-b5c6-e51e5a874839" />
-Screenshot of the app in compact mode
->>>>>>> f637dbb90c1f7e48ff161495c39287a1c73e6625
 
 ## Project Structure
 
